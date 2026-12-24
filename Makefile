@@ -34,13 +34,16 @@ export-container: reproduce
 	cp -R data results writeup cascades Makefile $(REPLAY) /export/
 	cp -R AGENTS.md README.md experiment.yaml claims.yaml research experiments skills /export/
 	cp build/paper/cascades-paper.pdf /export/writeup/
+	mkdir -p /export/site
+	cp build/site/index.html /export/site/
 
 .PHONY: all reproduce replay analyze dashboard report paper test verify clean help
 all: reproduce
-reproduce: test paper experiments
+reproduce: test paper experiments readme site
 	$(MAKE) verify
 
 verify: validate claims
+	$(PY) -m cascades.readers verify
 	$(PY) -m cascades.workflow verify
 
 # Only explicit design edits refresh the checked-in design. Expected claims are authored.
@@ -83,6 +86,19 @@ REPLAY := build/replay.json
 SUMMARY := results/analysis.json
 PDF := build/paper/cascades-paper.pdf
 WORKFLOW := $(PY) -m cascades.workflow
+
+# GitHub readers can see the overview without running JavaScript or rebuilding.
+.PHONY: readme site
+readme: writeup/figures/opening.svg
+	@$(PY) -m cascades.readers summary
+
+writeup/figures/opening.svg: $(SUMMARY) cascades/readers.py
+	$(PY) -m cascades.readers figure
+
+site: build/site/index.html
+
+build/site/index.html: $(SUMMARY) cascades/readers.py cascades/explorer.html.in
+	$(PY) -m cascades.readers site
 
 replay: $(REPLAY)
 analyze: $(SUMMARY) results/decisions.csv results/index.html
@@ -142,9 +158,11 @@ live resume analyze-live: setup
 clean:
 	rm -rf build/paper build/container
 	rm -f $(REPLAY) build/information-cascades.ep build/dry-run.json build/comparison-*.json
-	rm -f writeup/report.html
+	rm -f writeup/report.html build/site/index.html
 
 help:
+	@echo "make readme        Update the GitHub summary and its tracked figure"
+	@echo "make site          Build the standalone explorer locally without publishing"
 	@echo "make describe      Show the design derived from the EDSL machines"
 	@echo "make design        Explicitly refresh experiment.yaml"
 	@echo "make claims        Check claims.yaml against existing results"

@@ -1,4 +1,4 @@
 interface:
   display_name: "Research Writeup and Housekeeping"
-  short_description: "Organize study files and write reproducible reports"
-  default_prompt: "Use $research-handoff to organize this study, write the report, and verify that it rebuilds from saved inputs."
+  short_description: "Write a GitHub overview, research report and agent guide"
+  default_prompt: "Use $research-handoff to write a reader-facing README, full report, and reproducible build instructions in AGENTS.md."

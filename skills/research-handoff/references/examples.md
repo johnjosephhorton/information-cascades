@@ -54,14 +54,27 @@ The example keeps the durable CSV and Markdown table when cleaning. The verifica
 
 Add any real dependency to the target that consumes it. For example, if the PDF reads a bibliography and a figure, add both to the PDF prerequisites and pass the bibliography to Pandoc. If a lockfile determines the interpreter environment, give the environment its own target and make the analysis depend on it.
 
-## What the reader should see
+## Three views of this study
 
-A short README can be sufficient.
+### README opening
 
-> Read the report in `writeup/report.md` and the table in `writeup/tables/completion_by_arm.md`. From the root, run `make reproduce` to generate `build/paper/report.pdf` and verify the summary. The build uses the archived observations in `data/raw/outcomes.csv`. See `data/README.md` for the source and inclusion rules.
+> # Did reminders increase task completion?
+>
+> Seven of ten people sent a reminder finished the task, compared with five of ten in the comparison group. That difference amounts to two more completions in this small fictional study.
+>
+> | Group | Finished | Assigned | Completion |
+> |---|---:|---:|---:|
+> | Reminder | 7 | 10 | 70% |
+> | Comparison | 5 | 10 | 50% |
+>
+> The gap was 20 percentage points. With only ten people per group, one additional completion changes that group's rate by ten points.
 
-For a manuscript paragraph, include the comparison and the exact denominator in ordinary prose.
+Follow with a short description of assignment, the main limitation, links to the full report and available exhibits, and a single reproduction command. This small example uses a table as the main exhibit. For a study with a useful figure, embed the figure near the opening.
 
-> Seven of ten assigned units completed the task in the reminder arm, compared with five of ten in the comparison arm. The observed difference was 20 percentage points. With only ten units per arm, that estimate is imprecise.
+### Full report
 
-When the underlying figures can change, render the numbers in that paragraph from the same summary as the table.
+Explain assignment, eligibility, the observation window and treatment of missing events. Report the numerator and denominator for each group, the estimated difference, appropriate uncertainty, and limits on causal interpretation. Generate the exhibit from the same summary used in the README.
+
+### Agent instructions
+
+Document which files are editable, the columns of `data/raw/outcomes.csv`, the expected counts, the environment and the Make targets above. Include how to check a stale table and where to find the PDF. Keep operational detail here so the README stays readable.

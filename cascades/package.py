@@ -39,7 +39,13 @@ def main():
         if "writeup/report.md" not in files:
             raise RuntimeError("Run this target in the study's Git checkout")
         for name in filter(
-            None, files + ["writeup/report.html", "build/paper/cascades-paper.pdf"]
+            None,
+            files
+            + [
+                "writeup/report.html",
+                "build/paper/cascades-paper.pdf",
+                "build/site/index.html",
+            ],
         ):
             path = Path(name)
             if path.is_symlink() or path.is_absolute() or ".." in path.parts:
