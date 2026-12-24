@@ -12,7 +12,8 @@ from cascades.pilot import (
     read,
     save,
 )
-from cascades.analyze import replay, majority
+from cascades.analyze import replay
+from cascades.replay import majority
 
 
 def choose(req):

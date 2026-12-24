@@ -31,7 +31,7 @@ container: image
 
 .PHONY: export-container
 export-container: reproduce
-	cp -R data results writeup cascades Makefile /export/
+	cp -R data results writeup cascades Makefile $(REPLAY) /export/
 	cp build/paper/cascades-paper.pdf /export/writeup/
 
 .PHONY: all reproduce replay analyze dashboard report paper test verify clean help
@@ -39,18 +39,57 @@ all: reproduce
 reproduce: test paper
 	$(PY) -m cascades.workflow verify
 
-replay analyze verify: setup
-	$(PY) -m cascades.workflow $@
+verify: setup
+	$(PY) -m cascades.workflow verify
 
-dashboard: analyze
+# Keep the public commands as aliases. Only real files determine freshness.
+ARCHIVE := $(wildcard data/pilot data/pilot/* data/pilot/*/*)
+REPLAY := build/replay.json
+SUMMARY := results/analysis.json
+PDF := build/paper/cascades-paper.pdf
+WORKFLOW := $(PY) -m cascades.workflow
 
-report: analyze
-	$(PY) -m cascades.workflow report
+replay: $(REPLAY)
+analyze: $(SUMMARY) results/decisions.csv results/index.html
+dashboard: results/index.html
+report: analyze writeup/report.html writeup/branches.svg writeup/predictions.tex
+paper: report $(PDF)
+
+$(REPLAY): .venv/.locked Makefile data/checksums.json $(ARCHIVE) \
+           cascades/__init__.py cascades/workflow.py cascades/pilot.py \
+           cascades/replay.py cascades/support.py
+	$(WORKFLOW) replay
+
+results:
+	mkdir -p $@
+
+$(SUMMARY): $(REPLAY) cascades/analyze.py | results
+	$(WORKFLOW) summary
+
+results/decisions.csv: $(REPLAY) cascades/analyze.py | results
+	$(WORKFLOW) csv
+
+results/index.html: $(SUMMARY) cascades/board.html.in
+	$(WORKFLOW) dashboard
+
+# This file contains authored text too. Keep it even on an interrupted build.
+.PRECIOUS: writeup/report.md
+writeup/report.md: $(SUMMARY) cascades/report.py
+	$(WORKFLOW) markdown
+
+writeup/report.html: writeup/report.md writeup/report.html.in cascades/report.py
+	$(WORKFLOW) html
+
+writeup/branches.svg: $(REPLAY) cascades/report.py
+	$(WORKFLOW) diagram
+
+writeup/predictions.tex: $(SUMMARY) cascades/report.py
+	$(WORKFLOW) predictions
 
 test: setup
 	$(PY) -m pytest -q -p no:cacheprovider
 
-paper: report
+$(PDF): writeup/cascades-paper.tex writeup/predictions.tex
 	@command -v pdflatex >/dev/null || { echo "Install TeX Live or use make container."; exit 1; }
 	mkdir -p build/paper
 	cd writeup && pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=../build/paper cascades-paper.tex > ../build/paper/pass1.log || { tail -25 ../build/paper/pass1.log; exit 1; }
@@ -67,21 +106,21 @@ live resume analyze-live: setup
 
 clean:
 	rm -rf build/paper build/container
-	rm -f build/information-cascades.ep
+	rm -f $(REPLAY) build/information-cascades.ep
 	rm -f writeup/report.html
 
 help:
 	@echo "make [reproduce]   Locked setup, tests, replay, report, PDF and verification"
 	@echo "make setup         Install pinned Python and locked dependencies with uv"
 	@echo "make verify        Check source integrity and compare fresh outputs without updating them"
-	@echo "make replay        Replay every recorded decision through EDSL"
+	@echo "make replay        Save the validated decisions in build/replay.json"
 	@echo "make analyze       Generate the CSV, JSON and interactive dashboard"
 	@echo "make report        Update the Markdown tables, SVG, TeX table and HTML"
-	@echo "make paper         Build the one-page PDF with pdfLaTeX"
+	@echo "make paper         Build missing or stale outputs through the PDF"
 	@echo "make test          Run tests without live calls"
 	@echo "make container     Build in Docker and run reproduction without a network"
 	@echo "make filetree      Create and restore a local EDSL FileTree"
-	@echo "make clean         Remove build/ and rendered report HTML only"
+	@echo "make clean         Remove the replay cache and build products"
 	@echo "make live RUN=ID   New, potentially billable Codex experiment (132 decisions)"
 	@echo "make resume RUN=ID Continue that experiment from saved actions"
 	@echo "make analyze-live RUN=ID  Analyze an existing completed run"

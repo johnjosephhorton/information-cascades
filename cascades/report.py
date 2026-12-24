@@ -130,13 +130,24 @@ def tex_table(data):
     return "\\newcommand{\\predictionRows}{%\n" + "\n".join(lines) + "%\n}\n"
 
 
-def render(data, archive, writeup):
+def write_markdown(data, archive, writeup):
     md = writeup / "report.md"
     source = update_markdown(md.read_text(), tables(data, archive))
-    md.write_text(source)
-    (writeup / "branches.svg").write_text(diagram(archive))
-    (writeup / "predictions.tex").write_text(tex_table(data))
+    # This target also holds the author's prose. Replace only after a full write.
+    temp = md.with_suffix(".md.tmp")
+    temp.write_text(source)
+    temp.replace(md)
+
+
+def write_html(writeup):
     markdown = MarkdownIt("commonmark").enable("table")
-    body = markdown.render(source)
+    body = markdown.render((writeup / "report.md").read_text())
     template = (writeup / "report.html.in").read_text()
     (writeup / "report.html").write_text(template.replace("__BODY__", body))
+
+
+def render(data, archive, writeup):
+    write_markdown(data, archive, writeup)
+    (writeup / "branches.svg").write_text(diagram(archive))
+    (writeup / "predictions.tex").write_text(tex_table(data))
+    write_html(writeup)

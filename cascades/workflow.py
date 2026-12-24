@@ -8,13 +8,16 @@ import re
 import shutil
 from tempfile import TemporaryDirectory
 
-from .analyze import analyze, replay
+from .analyze import analyze, summarize, write_csv, write_dashboard
 from .pilot import run
-from .report import render
-from .support import read
+from .replay import collect
+from .report import diagram, render, tex_table, write_html, write_markdown
+from .support import read, save
 
 ARCHIVE = Path("data/pilot")
+REPLAY = Path("build/replay.json")
 OUTPUT = Path("results")
+SUMMARY = OUTPUT / "analysis.json"
 PAPER = Path("writeup")
 
 
@@ -46,7 +49,9 @@ def verify():
         ):
             for name in names:
                 if (folder / name).read_bytes() != (fresh / name).read_bytes():
-                    raise ValueError(f"Stale output: {folder / name}. Run make report.")
+                    raise ValueError(
+                        f"Stale output: {folder / name}. Run make clean && make report."
+                    )
     print(
         f"Verified {len(data['runs'])} sequences and {data['events']} decisions. Results and report data match."
     )
@@ -66,14 +71,27 @@ def live(action):
     print(folder / "results/index.html")
 
 
+def build_replay():
+    check_inputs()
+    record = collect(ARCHIVE)
+    REPLAY.parent.mkdir(parents=True, exist_ok=True)
+    save(REPLAY, record)
+    print(f"Saved {len(record['runs'])} sequences and {len(record['rows'])} decisions.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "action",
         choices=[
             "replay",
-            "analyze",
-            "report",
+            "summary",
+            "csv",
+            "dashboard",
+            "markdown",
+            "diagram",
+            "predictions",
+            "html",
             "verify",
             "live",
             "resume",
@@ -83,17 +101,25 @@ def main():
     action = parser.parse_args().action
     if action in ("live", "resume", "analyze-live"):
         live(action)
-        return
-    check_inputs()
-    if action == "replay":
-        summary, rows = replay(ARCHIVE)
-        print(f"Replayed {len(summary['runs'])} sequences and {len(rows)} events.")
-    elif action == "analyze":
-        analyze(ARCHIVE, OUTPUT)
-    elif action == "report":
-        render(read(OUTPUT / "analysis.json"), ARCHIVE, PAPER)
-    else:
+    elif action == "verify":
+        check_inputs()
         verify()
+    elif action == "replay":
+        build_replay()
+    elif action == "summary":
+        save(SUMMARY, summarize(read(REPLAY)))
+    elif action == "csv":
+        write_csv(read(REPLAY)["rows"], OUTPUT)
+    elif action == "dashboard":
+        write_dashboard(read(SUMMARY), ARCHIVE, OUTPUT)
+    elif action == "markdown":
+        write_markdown(read(SUMMARY), ARCHIVE, PAPER)
+    elif action == "diagram":
+        (PAPER / "branches.svg").write_text(diagram(ARCHIVE))
+    elif action == "predictions":
+        (PAPER / "predictions.tex").write_text(tex_table(read(SUMMARY)))
+    elif action == "html":
+        write_html(PAPER)
 
 
 if __name__ == "__main__":
