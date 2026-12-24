@@ -4,6 +4,10 @@ Can two early predictions outweigh five later private signals? Seven agents pred
 
 [Read the report](writeup/report.md) · [Explore the boards locally](results/index.html) · [Inspect the decisions](results/decisions.csv) · [See the state machine](cascades/pilot.py)
 
+## Download the paper
+
+Open [the workflow runs](https://github.com/johnjosephhorton/information-cascades/actions/workflows/reproduce.yml), select a successful run and download `cascades-paper.pdf` under **Artifacts**. You need access to this private repository. GitHub keeps the PDF for the repository’s configured artifact retention period.
+
 ## Reproduce the pilot
 
 Run all commands from the repository root. The default workflow uses saved decisions and needs no API key or Codex installation. Initial setup downloads dependencies.
