@@ -1,0 +1,89 @@
+version: 1
+claims:
+  - id: C001
+    location: writeup/report.md#limits
+    claim: The pilot logged 84 main predictions and 48 branch decisions across 12 boards.
+    source: experiments/001_baseline/results.json
+    expected:
+      /counts: {boards: 12, main: 84, repeat: 24, flip: 24, total: 132}
+    limitation: The branch decisions share histories with the main predictions.
+  - id: C002
+    location: writeup/report.md#a-controlled-test-of-order
+    claim: With matching starts, guesses alone sustained unanimity. Revealing draws broke it at turn four.
+    source: experiments/001_baseline/results.json
+    expected:
+      /predictions/RRBBBBB: {private: RRBBBBB, choices: RRRRRRR, transparent: RRRBBBB}
+      /predictions/BBRRRRR: {private: BBRRRRR, choices: BBBBBBB, transparent: BBBRRRR}
+    limitation: Both paths were selected deliberately.
+  - id: C003
+    location: writeup/report.md#a-controlled-test-of-order
+    claim: After swapping draws two and three, every main prediction matched its private draw under every policy.
+    source: experiments/001_baseline/results.json
+    expected:
+      /predictions/RBRBBBB: {private: RBRBBBB, choices: RBRBBBB, transparent: RBRBBBB}
+      /predictions/BRBRRRR: {private: BRBRRRR, choices: BRBRRRR, transparent: BRBRRRR}
+    limitation: Only one ordering contrast and its color reversal were tested.
+  - id: C004
+    location: writeup/report.md#what-agent4-actually-saw
+    claim: Agent4 drew blue on the first path and predicted red only with predictions alone.
+    source: experiments/001_baseline/results.json
+    expected:
+      /agent4_first_path/private: [B, '', '', B]
+      /agent4_first_path/choices: [B, RRR, '', R]
+      /agent4_first_path/transparent: [B, RRR, RRB, B]
+    limitation: Each array gives own draw, visible predictions, visible draws and guess for one decision.
+  - id: C005
+    location: writeup/report.md#did-private-evidence-still-matter
+    claim: None of the 24 identical requests changed the prediction.
+    source: results/analysis.json
+    expected:
+      /by_rule/private/changed_on_repeat: 0
+      /by_rule/private/probes: 8
+      /by_rule/choices/changed_on_repeat: 0
+      /by_rule/choices/probes: 8
+      /by_rule/transparent/changed_on_repeat: 0
+      /by_rule/transparent/probes: 8
+    limitation: One repeat per case cannot establish deterministic behavior.
+  - id: C006
+    location: writeup/report.md#did-private-evidence-still-matter
+    claim: Reversing the draw changed eight of eight private predictions and two of eight under each public rule.
+    source: results/analysis.json
+    expected:
+      /by_rule/private/changed_on_flip: 8
+      /by_rule/private/probes: 8
+      /by_rule/choices/changed_on_flip: 2
+      /by_rule/choices/probes: 8
+      /by_rule/transparent/changed_on_flip: 2
+      /by_rule/transparent/probes: 8
+    limitation: Only turns three and seven were tested.
+  - id: C007
+    location: writeup/report.md#did-private-evidence-still-matter
+    claim: On matching starts the public treatments were both insensitive to reversal but chose opposite colors at turn seven.
+    source: experiments/001_baseline/results.json
+    expected:
+      /aligned_probes/RRBBBBB~1choices: {'3': RRR, '7': RRR}
+      /aligned_probes/RRBBBBB~1transparent: {'3': RRR, '7': BBB}
+      /aligned_probes/BBRRRRR~1choices: {'3': BBB, '7': BBB}
+      /aligned_probes/BBRRRRR~1transparent: {'3': BBB, '7': RRR}
+    limitation: Each triple orders original, repeat and reversal. Agreement alone cannot identify the mechanism.
+  - id: C008
+    location: writeup/cascades-paper.tex
+    claim: Predictions opposed private evidence in zero, ten and two of 28 main decisions respectively.
+    source: results/analysis.json
+    expected:
+      /by_rule/private/against_draw: 0
+      /by_rule/private/main: 28
+      /by_rule/choices/against_draw: 10
+      /by_rule/choices/main: 28
+      /by_rule/transparent/against_draw: 2
+      /by_rule/transparent/main: 28
+    limitation: Opposing the private draw can be optimal. No true urn was sampled.
+  - id: C009
+    location: experiments/002_benchmark/findings.md
+    claim: Both fixed decision rules matched all 84 observed main decisions and all 48 branches.
+    source: experiments/002_benchmark/results.json
+    expected:
+      /by_kind/main: {decisions: 84, bayes_matches: 84, votes_matches: 84, disagreements: 0}
+      /by_kind/repeat: {decisions: 24, bayes_matches: 24, votes_matches: 24, disagreements: 0}
+      /by_kind/flip: {decisions: 24, bayes_matches: 24, votes_matches: 24, disagreements: 0}
+    limitation: Post hoc fit with a specified tie rule provides no evidence favoring either explanation over the other.

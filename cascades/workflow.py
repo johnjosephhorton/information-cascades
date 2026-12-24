@@ -57,11 +57,14 @@ def verify():
     )
 
 
-def live(action):
-    name = os.environ.get("RUN", "")
+def run_folder(name):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", name):
         raise ValueError("Specify a run label such as RUN=trial-01")
-    folder = Path("runs") / name
+    return Path("runs") / name
+
+
+def live(action):
+    folder = run_folder(os.environ.get("RUN", ""))
     if action != "analyze-live":
         workers = int(os.environ["WORKERS"])
         if workers < 1:

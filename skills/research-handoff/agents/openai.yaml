@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Handoff"
+  short_description: "Make empirical studies auditable and extensible"
+  default_prompt: "Use $research-handoff to trace the main results in this study and prepare the next investigator to extend it."

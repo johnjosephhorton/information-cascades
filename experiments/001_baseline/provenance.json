@@ -1,0 +1,17 @@
+{
+  "id": "001_baseline",
+  "kind": "archived_model_decisions",
+  "parent": null,
+  "design": "experiment.yaml",
+  "plan": "data/pilot/plan.json",
+  "archive": "data/pilot",
+  "manifest": "data/checksums.json",
+  "manifest_sha256": "a984f658d9f9b8d3114b82558e9bb02481624964e0334dec8d6cd78d4d385f0a",
+  "repository_import": "895867ad572be16351667f7de69fefc5f8274035",
+  "original_filetree": "a42ee5a5-f990-4d1d-a92c-19ec1598e4bc",
+  "replay": "make experiment EXPERIMENT=001_baseline",
+  "results": "experiments/001_baseline/results.json",
+  "analysis": "results/analysis.json",
+  "claims": ["C001","C002","C003","C004","C005","C006","C007","C008"],
+  "unknowns": ["original Codex CLI version", "per-request costs", "provider sampling parameters"]
+}

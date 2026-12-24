@@ -4,6 +4,22 @@ Can two early predictions outweigh five later private signals? Seven agents pred
 
 [Read the report](writeup/report.md) · [Explore the boards locally](results/index.html) · [Inspect the decisions](results/decisions.csv) · [See the state machine](cascades/pilot.py)
 
+## Continue the research
+
+Start with [AGENTS.md](AGENTS.md), the [machine-derived design](experiment.yaml), [claims ledger](claims.yaml), [experiment history](experiments/README.md) and [next experiments](research/next_experiments.md). The [research-handoff skill](skills/research-handoff/SKILL.md) describes how to apply the approach in another project.
+
+| Command | Purpose |
+|---|---|
+| `make describe` | Inspect the executable policies and workload. Use `make design` to refresh the YAML explicitly. |
+| `make claims` | Check the existing JSON files against 33 expectations across nine claims. |
+| `make validate` | Replay the archive and check design and experiment results. |
+| `make dry-run` | Run a synthetic panel offline and save `build/dry-run.json`. |
+| `make cost` | Count calls. Pass an estimated mean cost with `USD_PER_CALL` to estimate spending before retries. |
+| `make experiment EXPERIMENT=002_benchmark` | Build one offline study. The default ID is `001_baseline`. |
+| `make compare` | Compare the two fixed rules with observed decisions. Set `COMPARE_RUN` to a saved trial label for a matched comparison with the pilot. |
+
+The original report covers the pilot. The [subsequent analysis](experiments/002_benchmark/findings.md) explains why two different decision rules match all the observed choices. The ledger checks structured evidence. Read the linked interpretation and caveats when using a result.
+
 ## Download the paper
 
 Open [the workflow runs](https://github.com/johnjosephhorton/information-cascades/actions/workflows/reproduce.yml), select a successful run and download `cascades-paper.pdf` under **Artifacts**. You need access to this private repository. GitHub keeps the PDF for the repository’s configured artifact retention period.

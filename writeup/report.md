@@ -103,6 +103,8 @@ This explains why insensitivity to a single draw alone is a weak test. The more 
 
 From the repository root, run `make reproduce` to reconstruct the analysis, run the tests and typeset the [one-page paper](cascades-paper.tex). Use `make verify` to compare the published results with an independent build without writing to the archive. The [Makefile](../Makefile) separates these targets from fresh model calls.
 
+[Audit the claims](../claims.yaml) with `make claims`. The [experiment history](../experiments/README.md) distinguishes the pilot from a [later comparison of two decision rules](../experiments/002_benchmark/findings.md). See [the research agenda](../research/next_experiments.md) for unrun extensions.
+
 ## Limits
 
 The 12 main sequences produced 84 predictions. Another 48 decisions tested repeatability and sensitivity. All 132 actions replayed through the EDSL machine, and an independent check reconstructed each participant's view from the history. The [raw choices-only record](../data/pilot/RRBBBBB/choices.json) and [transparent record](../data/pilot/RRBBBBB/transparent.json) show all requests and responses for the first path.

@@ -1,0 +1,7 @@
+# Design decisions and their consequences
+
+- **Control order.** Pair RRBBBBB with RBRBBBB and reverse colors for the second pair. The swap preserves total evidence. Its downstream consequences include changes in later public histories.
+- **Change the view.** [The machine](../cascades/pilot.py) records every draw and prediction. Each treatment adds one reference to the public view. The [actual diff](../data/pilot/RRBBBBB/choices-to-transparent.diff) reveals draws without changing who acts or what is stored. `make describe` extracts visible fields, and `make validate` checks the other machine fields, rendered requests and final states.
+- **Freeze the past.** At turns 3 and 7, compare a repeat and a reversal with the original action. Both start from the state before the original decision. A branch never becomes someone else’s evidence. Compare the matched actions by kind, since the branch order varies.
+- **Separate claims from reconstruction.** The archive is [hashed](../data/checksums.json). Derived tables and machine views are rebuilt. Claim expectations remain authored and independently reviewed. The ledger cannot check the meaning of free prose.
+- **Separate analysis from collection.** [001](../experiments/001_baseline/findings.md) contains observed behavior. [002](../experiments/002_benchmark/findings.md) adds counterfactual scoring on the same histories. The synthetic rehearsal exercises code. Each has a different evidentiary role.

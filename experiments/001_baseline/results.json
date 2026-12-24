@@ -1,0 +1,70 @@
+{
+  "model": "gpt-6.3-astra",
+  "counts": {
+    "main": 84,
+    "flip": 24,
+    "repeat": 24,
+    "boards": 12,
+    "total": 132
+  },
+  "predictions": {
+    "RRBBBBB": {
+      "private": "RRBBBBB",
+      "choices": "RRRRRRR",
+      "transparent": "RRRBBBB"
+    },
+    "BBRRRRR": {
+      "private": "BBRRRRR",
+      "choices": "BBBBBBB",
+      "transparent": "BBBRRRR"
+    },
+    "RBRBBBB": {
+      "private": "RBRBBBB",
+      "choices": "RBRBBBB",
+      "transparent": "RBRBBBB"
+    },
+    "BRBRRRR": {
+      "private": "BRBRRRR",
+      "choices": "BRBRRRR",
+      "transparent": "BRBRRRR"
+    }
+  },
+  "agent4_first_path": {
+    "private": [
+      "B",
+      "",
+      "",
+      "B"
+    ],
+    "choices": [
+      "B",
+      "RRR",
+      "",
+      "R"
+    ],
+    "transparent": [
+      "B",
+      "RRR",
+      "RRB",
+      "B"
+    ]
+  },
+  "aligned_probes": {
+    "RRBBBBB/choices": {
+      "3": "RRR",
+      "7": "RRR"
+    },
+    "RRBBBBB/transparent": {
+      "3": "RRR",
+      "7": "BBB"
+    },
+    "BBRRRRR/choices": {
+      "3": "BBB",
+      "7": "BBB"
+    },
+    "BBRRRRR/transparent": {
+      "3": "BBB",
+      "7": "RRR"
+    }
+  }
+}

@@ -32,15 +32,50 @@ container: image
 .PHONY: export-container
 export-container: reproduce
 	cp -R data results writeup cascades Makefile $(REPLAY) /export/
+	cp -R AGENTS.md README.md experiment.yaml claims.yaml research experiments skills /export/
 	cp build/paper/cascades-paper.pdf /export/writeup/
 
 .PHONY: all reproduce replay analyze dashboard report paper test verify clean help
 all: reproduce
-reproduce: test paper
+reproduce: test paper experiments
+	$(MAKE) verify
+
+verify: validate claims
 	$(PY) -m cascades.workflow verify
 
-verify: setup
-	$(PY) -m cascades.workflow verify
+# Only explicit design edits refresh the checked-in design. Expected claims are authored.
+STUDY := $(PY) -m cascades.study
+BASELINE := experiments/001_baseline/results.json
+BENCHMARK := experiments/002_benchmark/results.json
+export USD_PER_CALL COMPARE_RUN
+.PHONY: describe design validate dry-run cost claims experiment experiments compare
+describe design validate dry-run cost: setup
+	@$(STUDY) $@
+
+claims: setup
+	@$(PY) skills/research-handoff/scripts/check_claims.py claims.yaml
+
+$(BASELINE): build/replay.json cascades/study.py
+	@$(STUDY) baseline
+
+$(BENCHMARK): build/replay.json cascades/study.py cascades/benchmark.py
+	@$(STUDY) benchmark
+
+experiments: $(BASELINE) $(BENCHMARK)
+EXPERIMENT ?= 001_baseline
+ifeq ($(EXPERIMENT),001_baseline)
+experiment: $(BASELINE)
+	@echo $(BASELINE)
+else ifeq ($(EXPERIMENT),002_benchmark)
+experiment: $(BENCHMARK)
+	@echo $(BENCHMARK)
+else
+experiment:
+	$(error Choose EXPERIMENT=001_baseline or 002_benchmark)
+endif
+
+compare: experiments
+	@$(STUDY) compare
 
 # Keep the public commands as aliases. Only real files determine freshness.
 ARCHIVE := $(wildcard data/pilot data/pilot/* data/pilot/*/*)
@@ -106,10 +141,18 @@ live resume analyze-live: setup
 
 clean:
 	rm -rf build/paper build/container
-	rm -f $(REPLAY) build/information-cascades.ep
+	rm -f $(REPLAY) build/information-cascades.ep build/dry-run.json build/comparison-*.json
 	rm -f writeup/report.html
 
 help:
+	@echo "make describe      Show the design derived from the EDSL machines"
+	@echo "make design        Explicitly refresh experiment.yaml"
+	@echo "make claims        Check claims.yaml against existing results"
+	@echo "make validate      Validate design, treatment changes, views and both studies"
+	@echo "make dry-run       Exercise synthetic participants without a provider"
+	@echo "make cost          Count decisions and estimate USD with USD_PER_CALL"
+	@echo "make experiment    Run offline EXPERIMENT=001_baseline or 002_benchmark"
+	@echo "make compare       Compare rules, or use COMPARE_RUN=ID for a saved run"
 	@echo "make [reproduce]   Locked setup, tests, replay, report, PDF and verification"
 	@echo "make setup         Install pinned Python and locked dependencies with uv"
 	@echo "make verify        Check source integrity and compare fresh outputs without updating them"

@@ -1,0 +1,16 @@
+id: 002_benchmark
+parent: 001_baseline
+question: Can these recorded choices distinguish two ways of interpreting earlier predictions?
+status: post_hoc
+evaluation: Score each recorded decision at its observed history without feeding benchmark predictions forward.
+key: [path, rule, turn, kind]
+rules:
+  bayes: Stop updating public odds from guesses after a two-unit lead.
+  votes: Count every earlier guess as a fresh signal when prior draws are hidden.
+shared_assumptions:
+  - Start from equal odds. Each draw has a likelihood ratio of two in its own direction.
+  - Break an exact tie toward the current private draw.
+  - Where actual past draws are visible, count them once and ignore past guesses.
+  - Treat a prediction against an established Bayesian cascade as outside the model.
+outcomes: [decisions, bayes_matches, votes_matches, disagreements]
+strata: [main, repeat, flip]

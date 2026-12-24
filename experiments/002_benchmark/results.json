@@ -1,0 +1,1234 @@
+{
+  "parent": "001_baseline",
+  "analysis": "post_hoc",
+  "by_kind": {
+    "main": {
+      "decisions": 84,
+      "bayes_matches": 84,
+      "votes_matches": 84,
+      "disagreements": 0
+    },
+    "repeat": {
+      "decisions": 24,
+      "bayes_matches": 24,
+      "votes_matches": 24,
+      "disagreements": 0
+    },
+    "flip": {
+      "decisions": 24,
+      "bayes_matches": 24,
+      "votes_matches": 24,
+      "disagreements": 0
+    }
+  },
+  "by_rule": {
+    "private": {
+      "decisions": 44,
+      "bayes_matches": 44,
+      "votes_matches": 44,
+      "disagreements": 0
+    },
+    "choices": {
+      "decisions": 44,
+      "bayes_matches": 44,
+      "votes_matches": 44,
+      "disagreements": 0
+    },
+    "transparent": {
+      "decisions": 44,
+      "bayes_matches": 44,
+      "votes_matches": 44,
+      "disagreements": 0
+    }
+  },
+  "rows": [
+    {
+      "path": "RRBBBBB",
+      "rule": "private",
+      "turn": 1,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "private",
+      "turn": 2,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "private",
+      "turn": 3,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "private",
+      "turn": 3,
+      "kind": "flip",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "private",
+      "turn": 3,
+      "kind": "repeat",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "private",
+      "turn": 4,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "private",
+      "turn": 5,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "private",
+      "turn": 6,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "private",
+      "turn": 7,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "private",
+      "turn": 7,
+      "kind": "flip",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "private",
+      "turn": 7,
+      "kind": "repeat",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "choices",
+      "turn": 1,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "choices",
+      "turn": 2,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "choices",
+      "turn": 3,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "choices",
+      "turn": 3,
+      "kind": "flip",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "choices",
+      "turn": 3,
+      "kind": "repeat",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "choices",
+      "turn": 4,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "choices",
+      "turn": 5,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "choices",
+      "turn": 6,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "choices",
+      "turn": 7,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "choices",
+      "turn": 7,
+      "kind": "flip",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "choices",
+      "turn": 7,
+      "kind": "repeat",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "transparent",
+      "turn": 1,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "transparent",
+      "turn": 2,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "transparent",
+      "turn": 3,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "transparent",
+      "turn": 3,
+      "kind": "repeat",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "transparent",
+      "turn": 3,
+      "kind": "flip",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "transparent",
+      "turn": 4,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "transparent",
+      "turn": 5,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "transparent",
+      "turn": 6,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "transparent",
+      "turn": 7,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "transparent",
+      "turn": 7,
+      "kind": "repeat",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "transparent",
+      "turn": 7,
+      "kind": "flip",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "private",
+      "turn": 1,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "private",
+      "turn": 2,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "private",
+      "turn": 3,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "private",
+      "turn": 3,
+      "kind": "flip",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "private",
+      "turn": 3,
+      "kind": "repeat",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "private",
+      "turn": 4,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "private",
+      "turn": 5,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "private",
+      "turn": 6,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "private",
+      "turn": 7,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "private",
+      "turn": 7,
+      "kind": "flip",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "private",
+      "turn": 7,
+      "kind": "repeat",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "choices",
+      "turn": 1,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "choices",
+      "turn": 2,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "choices",
+      "turn": 3,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "choices",
+      "turn": 3,
+      "kind": "flip",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "choices",
+      "turn": 3,
+      "kind": "repeat",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "choices",
+      "turn": 4,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "choices",
+      "turn": 5,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "choices",
+      "turn": 6,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "choices",
+      "turn": 7,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "choices",
+      "turn": 7,
+      "kind": "repeat",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "choices",
+      "turn": 7,
+      "kind": "flip",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "transparent",
+      "turn": 1,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "transparent",
+      "turn": 2,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "transparent",
+      "turn": 3,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "transparent",
+      "turn": 3,
+      "kind": "flip",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "transparent",
+      "turn": 3,
+      "kind": "repeat",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "transparent",
+      "turn": 4,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "transparent",
+      "turn": 5,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "transparent",
+      "turn": 6,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "transparent",
+      "turn": 7,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "transparent",
+      "turn": 7,
+      "kind": "flip",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "transparent",
+      "turn": 7,
+      "kind": "repeat",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "private",
+      "turn": 1,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "private",
+      "turn": 2,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "private",
+      "turn": 3,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "private",
+      "turn": 3,
+      "kind": "repeat",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "private",
+      "turn": 3,
+      "kind": "flip",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "private",
+      "turn": 4,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "private",
+      "turn": 5,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "private",
+      "turn": 6,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "private",
+      "turn": 7,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "private",
+      "turn": 7,
+      "kind": "repeat",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "private",
+      "turn": 7,
+      "kind": "flip",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "choices",
+      "turn": 1,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "choices",
+      "turn": 2,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "choices",
+      "turn": 3,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "choices",
+      "turn": 3,
+      "kind": "repeat",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "choices",
+      "turn": 3,
+      "kind": "flip",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "choices",
+      "turn": 4,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "choices",
+      "turn": 5,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "choices",
+      "turn": 6,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "choices",
+      "turn": 7,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "choices",
+      "turn": 7,
+      "kind": "repeat",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "choices",
+      "turn": 7,
+      "kind": "flip",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "transparent",
+      "turn": 1,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "transparent",
+      "turn": 2,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "transparent",
+      "turn": 3,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "transparent",
+      "turn": 3,
+      "kind": "repeat",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "transparent",
+      "turn": 3,
+      "kind": "flip",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "transparent",
+      "turn": 4,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "transparent",
+      "turn": 5,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "transparent",
+      "turn": 6,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "transparent",
+      "turn": 7,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "transparent",
+      "turn": 7,
+      "kind": "flip",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "transparent",
+      "turn": 7,
+      "kind": "repeat",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "private",
+      "turn": 1,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "private",
+      "turn": 2,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "private",
+      "turn": 3,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "private",
+      "turn": 3,
+      "kind": "repeat",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "private",
+      "turn": 3,
+      "kind": "flip",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "private",
+      "turn": 4,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "private",
+      "turn": 5,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "private",
+      "turn": 6,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "private",
+      "turn": 7,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "private",
+      "turn": 7,
+      "kind": "flip",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "private",
+      "turn": 7,
+      "kind": "repeat",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "choices",
+      "turn": 1,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "choices",
+      "turn": 2,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "choices",
+      "turn": 3,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "choices",
+      "turn": 3,
+      "kind": "repeat",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "choices",
+      "turn": 3,
+      "kind": "flip",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "choices",
+      "turn": 4,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "choices",
+      "turn": 5,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "choices",
+      "turn": 6,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "choices",
+      "turn": 7,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "choices",
+      "turn": 7,
+      "kind": "repeat",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "choices",
+      "turn": 7,
+      "kind": "flip",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "transparent",
+      "turn": 1,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "transparent",
+      "turn": 2,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "transparent",
+      "turn": 3,
+      "kind": "main",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "transparent",
+      "turn": 3,
+      "kind": "repeat",
+      "observed": "B",
+      "bayes": "B",
+      "votes": "B"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "transparent",
+      "turn": 3,
+      "kind": "flip",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "transparent",
+      "turn": 4,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "transparent",
+      "turn": 5,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "transparent",
+      "turn": 6,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "transparent",
+      "turn": 7,
+      "kind": "main",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "transparent",
+      "turn": 7,
+      "kind": "repeat",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "transparent",
+      "turn": 7,
+      "kind": "flip",
+      "observed": "R",
+      "bayes": "R",
+      "votes": "R"
+    }
+  ]
+}

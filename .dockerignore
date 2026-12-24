@@ -10,6 +10,12 @@
 !data/
 !results/
 !writeup/
+!AGENTS.md
+!experiment.yaml
+!claims.yaml
+!research/
+!experiments/
+!skills/
 **/__pycache__/
 **/.pytest_cache/
 writeup/*.html

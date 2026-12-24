@@ -1,0 +1,52 @@
+id: 001_baseline
+question: Do two matching early predictions persist through contrary signals when
+  past draws are hidden?
+unit: decision
+group: one sequential board per path and treatment
+decision_key:
+- path
+- rule
+- turn
+- kind
+paths:
+- RRBBBBB
+- BBRRRRR
+- RBRBBBB
+- BRBRRRR
+agents_per_sequence: 7
+treatments:
+  private:
+    observable:
+    - my_draw
+  choices:
+    observable:
+    - my_draw
+    - predictions
+  transparent:
+    observable:
+    - my_draw
+    - predictions
+    - draws
+branches:
+  turns:
+  - 3
+  - 7
+  kinds:
+  - repeat
+  - flip
+  advances_history:
+  - main
+counts:
+  boards: 12
+  main: 84
+  repeat: 24
+  flip: 24
+  total: 132
+outcomes:
+  against_draw: Main prediction differs from own draw.
+  persistent: Matching start followed by unanimous predictions of the opening color.
+  changed_on_repeat: Prediction differs after repeating the identical request.
+  changed_on_flip: Prediction differs after reversing only the current private draw.
+model: gpt-6.3-astra
+plan: data/pilot/plan.json
+implementation: cascades/pilot.py

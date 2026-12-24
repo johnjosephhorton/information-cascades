@@ -8,6 +8,7 @@ dependencies = [
     "markdown-it-py>=3,<5",
     "pytest>=8,<10",
     "pypdf>=5,<7",
+    "pyyaml>=6,<7",
 ]
 
 [tool.uv]

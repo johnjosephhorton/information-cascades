@@ -25,6 +25,7 @@ from .support import diff, model_action, read, save
 PATHS = ("RRBBBBB", "BBRRRRR", "RBRBBBB", "BRBRRRR")
 RULES = ("private", "choices", "transparent")
 PROBES = (3, 7)
+MAX_ATTEMPTS = 3
 FLIP = {"R": "B", "B": "R"}
 INSTRUCTIONS = (
     "An urn is selected once, red-majority or blue-majority with equal prior probability. "
@@ -183,11 +184,11 @@ def run(root, model, workers, resume):
     prepare(root, model, resume)
 
     def decide(req):
-        for i in range(3):
+        for i in range(MAX_ATTEMPTS):
             try:
                 return model_action(req, model)
             except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
-                if i == 2:
+                if i + 1 == MAX_ATTEMPTS:
                     raise
                 time.sleep(10 * (i + 1))
 

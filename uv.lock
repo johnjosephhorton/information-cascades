@@ -366,6 +366,7 @@ dependencies = [
     { name = "markdown-it-py" },
     { name = "pypdf" },
     { name = "pytest" },
+    { name = "pyyaml" },
 ]
 
 [package.metadata]
@@ -374,6 +375,7 @@ requires-dist = [
     { name = "markdown-it-py", specifier = ">=3,<5" },
     { name = "pypdf", specifier = ">=5,<7" },
     { name = "pytest", specifier = ">=8,<10" },
+    { name = "pyyaml", specifier = ">=6,<7" },
 ]
 
 [[package]]

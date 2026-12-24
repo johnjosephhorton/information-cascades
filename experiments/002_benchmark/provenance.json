@@ -1,0 +1,12 @@
+{
+  "id": "002_benchmark",
+  "kind": "post_hoc_analysis",
+  "parent": "001_baseline",
+  "design": "experiments/002_benchmark/design.yaml",
+  "input": "build/replay.json",
+  "implementation": "cascades/benchmark.py",
+  "replay": "make experiment EXPERIMENT=002_benchmark",
+  "results": "experiments/002_benchmark/results.json",
+  "claims": ["C009"],
+  "new_participant_calls": 0
+}
