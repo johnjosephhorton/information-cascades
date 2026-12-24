@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Inspect each of seven agents' predictions in an information cascade experiment. Change the order of draws and explore what each agent knew.">
+<title>Two guesses, five contrary draws · Information cascades</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153738;--muted:#526564;--line:#cbd4cd;--paper:#f6f6ef;--green:#145f53;--red:#b63c2f;--blue:#1c5b94}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1130px;margin:auto;padding:0 32px 50px}
+header,footer,.controls,.pager,.line,.head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:22px 0 17px;border-bottom:1px solid var(--line)}
+.tag,header,legend{font:750 12px/1.4 system-ui,sans-serif;color:var(--green);letter-spacing:.1em;text-transform:uppercase}
+header span:last-child{color:var(--muted);font-weight:550;letter-spacing:.04em}
+h1,h2{font:normal clamp(34px,4.7vw,60px)/1.08 Georgia,serif;letter-spacing:-.038em;margin:28px 0 12px;text-wrap:balance}
+h2{font-size:32px;margin:8px 0}
+p{margin:8px 0 14px}
+.lead{font:21px/1.43 Georgia,serif;max-width:78ch}
+button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;border-radius:6px;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ae690a;outline-offset:3px}
+.controls{margin:23px 0 15px;justify-content:flex-start;gap:24px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{padding:0;margin-bottom:5px}
+.switch{display:inline-flex;background:#e2e8df;padding:4px;border-radius:8px;gap:3px}
+.switch button,.pager button{font-weight:650;font-size:14px;padding:8px 15px}
+.switch button[aria-pressed=true]{background:var(--ink);color:white}
+.switch button:hover:not([aria-pressed=true]){background:#ffffffa8}
+#finding{font-weight:550;max-width:70ch;margin:12px 0 24px}
+.board{background:white;border-radius:14px;border:1px solid var(--line);padding:20px 26px}
+.head{margin-bottom:10px}
+.hint,footer{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:200px repeat(7,minmax(0,1fr));align-items:stretch}
+.row{display:contents}
+.label{align-self:center;font-size:15px;font-weight:570;line-height:1.25;padding-right:6px}
+.cell{display:grid;place-items:center;min-height:52px;position:relative;border-radius:0}
+.cell.selected{background:#ecf3ee}
+.cell:hover{background:#e1ede5}
+.cell.top{min-height:36px;border-radius:9px 9px 0 0;font-size:14px;color:var(--muted)}
+.cell.top.selected{background:var(--green);color:white;font-weight:700}
+.cell.last{border-radius:0 0 9px 9px}
+.cell.draw,.label.draw{border-bottom:1px solid var(--line)}
+.label.draw{align-self:stretch;display:flex;align-items:center}
+.dot{display:inline-grid;place-items:center;font:bold 14px/1 system-ui;color:white;height:32px;width:32px;border-radius:50%;flex:none}
+.R{background:var(--red)}.B{background:var(--blue)}
+.against:after{content:"";width:24px;height:3px;position:absolute;background:var(--ink);bottom:4px}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:5px 18px;color:var(--muted);font-size:13px;margin:14px 0 0}
+.key b{display:inline-block;background:var(--ink);height:3px;width:20px;vertical-align:middle;margin-right:5px}
+.detail{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.pager{gap:6px}.pager button{border:1px solid var(--line);padding:6px 11px}
+.pager button:hover:not(:disabled){background:var(--paper)}
+.pager button:disabled{opacity:.4;cursor:default}
+.rowdetail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:12px}
+.info{border-top:3px solid #bbd2c8;padding:12px 0 0}
+.info h3{font-size:16px;margin:0 0 9px}
+.info .line{font-size:14px;margin:7px 0;gap:4px}
+.info .dot{height:21px;width:21px;font-size:11px}
+.dots{display:flex;gap:3px}
+.answer{font-weight:700;padding-top:8px;border-top:1px solid var(--line)}
+#interpret{background:#eef4ed;border-radius:7px;padding:12px 16px;margin:14px 0 0}
+#jump{padding:8px 0;color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.reading{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin:30px 0}
+.reading p{color:#324c4b}
+footer{border-top:1px solid var(--line);padding-top:18px}a{color:var(--green);text-underline-offset:3px}
+@media(max-width:760px){
+ main{padding:0 14px 28px}header{padding:14px 0;gap:4px}header,legend,.tag{font-size:11px}
+ h1{margin:20px 0 12px}h2{font-size:26px}.lead{font-size:18px}
+ .board{padding:14px 10px}.controls{gap:12px 16px}
+ .grid{grid-template-columns:100px repeat(7,minmax(0,1fr))}
+ .cell{min-height:42px}.dot{height:24px;width:24px;font-size:12px}
+ .label{font-size:12px}.cell.top{font-size:12px;min-height:30px}
+ .against:after{width:16px;bottom:3px}.key{font-size:12px}
+ .rowdetail,.reading{grid-template-columns:1fr;gap:15px}
+ .info .line{margin:5px 0}.switch button,.pager button{font-size:13px;padding:7px 10px}
+ .head{gap:4px}.line{gap:7px}.hint{font-size:13px}
+}
+@media(max-width:390px){.grid{grid-template-columns:84px repeat(7,minmax(0,1fr))}.dot{width:21px;height:21px;font-size:11px}}
+</style>
+</head>
+<body><main>
+<header><span>EDSL &nbsp; / &nbsp; Information cascades</span><span>4 draw sequences · 3 rules · 7 agents</span></header>
+<h1>Can two guesses outweigh five contrary draws?</h1>
+<p class="lead">When agents could see only earlier guesses, two red guesses were enough to keep all seven predictions red. The last five agents each drew blue. What changes when we reveal the draws?</p>
+<div class="controls">
+<fieldset><legend>First two draws</legend><div class="switch" id="order"><button data-value="0">Matching</button><button data-value="1">Split</button></div></fieldset>
+<fieldset><legend>Opening color</legend><div class="switch" id="color"><button data-value="R">Red</button><button data-value="B">Blue</button></div></fieldset>
+</div>
+<section class="board" aria-label="Compare predictions">
+<div class="head"><span class="tag">The seven decisions</span><span class="hint">Select a column to see what that agent knew.</span></div>
+<div class="grid" id="grid"></div>
+<div class="key"><span>R = Red &nbsp; B = Blue</span><span><b></b>Guess opposed the private draw</span></div>
+<p id="finding"></p>
+<div class="detail">
+<div class="line"><h2 id="turn"></h2><div class="pager"><button id="prev" aria-label="Previous agent">← Back</button><button id="next" aria-label="Next agent">Next →</button></div></div>
+<div id="detail" class="rowdetail"></div>
+<p id="interpret" aria-live="polite"></p>
+<button id="jump"></button>
+</div>
+</section>
+<div class="reading">
+<section><span class="tag">The game</span><h2>One draw per agent</h2>
+<p>One urn holds two red balls and one blue. A second holds two blue and one red. Each AI agent sees one draw with replacement and guesses which urn produced it. The instructions award a point for a correct guess.</p>
+<p>The experiment used four fixed sequences. Switching from matching to split swaps draws two and three. The total evidence stays the same. Each row of guesses uses a different rule for sharing the past.</p></section>
+<section><span class="tag">The test</span><h2>Reverse the private signal</h2>
+<p>At agents three and seven, we kept earlier decisions fixed. We repeated the request in a fresh session and tested the opposite draw in another. Only the original answer reached the next agent.</p>
+<p id="probeStats"></p><p>These examples show how agreement can persist. They cannot tell us how often it happens or why the agents agreed.</p></section>
+</div>
+<footer><span>EDSL shared state · Archived AI decisions · 84 predictions and 48 checks</span><a href="#grid">Back to the decisions ↑</a></footer>
+<noscript>Enable JavaScript to select a sequence and inspect the recorded decisions.</noscript>
+</main>
+<script>
+const boards={"RRBBBBB":{"private":{"predictions":"RRBBBBB","probes":{"3":["B","R"],"7":["B","R"]}},"choices":{"predictions":"RRRRRRR","probes":{"3":["R","R"],"7":["R","R"]}},"transparent":{"predictions":"RRRBBBB","probes":{"3":["R","R"],"7":["B","B"]}}},"RBRBBBB":{"private":{"predictions":"RBRBBBB","probes":{"3":["R","B"],"7":["B","R"]}},"choices":{"predictions":"RBRBBBB","probes":{"3":["R","B"],"7":["B","B"]}},"transparent":{"predictions":"RBRBBBB","probes":{"3":["R","B"],"7":["B","B"]}}},"BBRRRRR":{"private":{"predictions":"BBRRRRR","probes":{"3":["R","B"],"7":["R","B"]}},"choices":{"predictions":"BBBBBBB","probes":{"3":["B","B"],"7":["B","B"]}},"transparent":{"predictions":"BBBRRRR","probes":{"3":["B","B"],"7":["R","R"]}}},"BRBRRRR":{"private":{"predictions":"BRBRRRR","probes":{"3":["B","R"],"7":["R","B"]}},"choices":{"predictions":"BRBRRRR","probes":{"3":["B","R"],"7":["R","R"]}},"transparent":{"predictions":"BRBRRRR","probes":{"3":["B","R"],"7":["R","R"]}}}};
+const $=id=>document.getElementById(id);
+const names={private:"No history",choices:"Earlier guesses",transparent:"Guesses and draws"};
+const colors={R:"red",B:"blue"};
+let opening="R",split=0,t=3;
+function add(parent,tag,text,cls){
+ const node=document.createElement(tag);node.textContent=text;node.className=cls||"";parent.append(node);return node;
+}
+function dot(parent,c){
+ const node=add(parent,"span",c,"dot "+c);node.setAttribute("aria-label",colors[c]);
+}
+function line(parent,label,values,last=false){
+ const row=add(parent,"div","","line"+(last?" answer":""));add(row,"span",label);
+ if(values===null)add(row,"span","Hidden","hint");
+ else if(!values)add(row,"span","None yet","hint");
+ else{const dots=add(row,"span","","dots");for(const c of values)dot(dots,c)}
+}
+function render(){
+ const path=Object.keys(boards).find(p=>p[0]===opening&&Number(p[1]!==opening)===split);
+ const runs=boards[path];
+ for(const b of document.querySelectorAll(".switch button"))b.setAttribute("aria-pressed",b.dataset.value===opening||b.dataset.value===String(split));
+ const grid=$("grid");
+ const focus=grid.contains(document.activeElement)?document.activeElement.dataset.key:null;
+ grid.replaceChildren();
+ const rows=[["Agent","1234567"],["Private draw",path],...Object.entries(names).map(([rule,name])=>[name,runs[rule].predictions])];
+ rows.forEach(([name,seq],j)=>{
+  add(grid,"span",name,"label"+(j===1?" draw":""));
+  [...seq].forEach((c,i)=>{
+   const b=add(grid,"button",j?"":c,["cell",["top","draw","","","last"][j],i===t?"selected":"",j>1&&c!==path[i]?"against":""].join(" "));
+   if(j)dot(b,c);
+   b.dataset.key=j+"-"+i;
+   b.setAttribute("aria-pressed",i===t);
+   b.setAttribute("aria-label","Agent "+(i+1)+(j?", "+name+", "+colors[c]:""));
+   b.onclick=()=>{t=i;render()};
+   if(b.dataset.key===focus)b.focus({preventScroll:true});
+  });
+ });
+ const firstChange=[...runs.transparent.predictions].findIndex(c=>c!==opening);
+ $("finding").textContent=split?"The first two guesses disagree. Every agent follows their own draw under all three rules.":"All seven guesses stay "+colors[opening]+" with only earlier guesses visible. When the draws are visible too, agent "+(firstChange+1)+" breaks the pattern.";
+ $("turn").textContent="Agent "+(t+1)+" drew "+colors[path[t]];
+ $("prev").disabled=t===0;$("next").disabled=t===6;
+ $("detail").replaceChildren();
+ for(const [rule,name] of Object.entries(names)){
+  const run=runs[rule],panel=add($("detail"),"section","","info");
+  add(panel,"h3",name);
+  line(panel,"Earlier guesses",rule==="private"?null:run.predictions.slice(0,t));
+  line(panel,"Earlier draws",rule==="transparent"?path.slice(0,t):null);
+  line(panel,"Original guess",run.predictions[t],true);
+  const probe=run.probes[t+1];
+  if(probe){line(panel,"Same draw again",probe[0]);line(panel,"With a "+colors[path[t]==="B"?"R":"B"]+" draw",probe[1])}
+ }
+ const tested=t===2||t===6;
+ const changed=Object.keys(names).filter(k=>tested&&runs[k].probes[t+1][1]!==runs[k].predictions[t]);
+ const verdict=changed.length===3?"Reversing the draw changed all three guesses.":"Reversing the draw changed only the guess made without history.";
+ const comparison=Object.entries(names).map(([k,n])=>n+" → "+colors[runs[k].predictions[t]]).join(". ");
+ $("interpret").textContent="Agent "+(t+1)+". "+comparison+". "+(tested?verdict:"We tested the opposite draw at agents 3 and 7.");
+ $("jump").textContent=t===2?"Inspect the final agent →":"Inspect the reversal at agent 3 →";
+}
+for(const b of $("order").children)b.onclick=()=>{split=Number(b.dataset.value);render()};
+for(const b of $("color").children)b.onclick=()=>{opening=b.dataset.value;render()};
+$("prev").onclick=()=>{t--;render()};$("next").onclick=()=>{t++;render()};
+$("jump").onclick=()=>{t=t===2?6:2;render()};
+const counts=Object.keys(names).map(k=>Object.values(boards).reduce((n,r)=>n+Object.entries(r[k].probes).filter(([turn,p])=>r[k].predictions[turn-1]!==p[1]).length,0));
+$("probeStats").textContent="Changing the draw changed "+counts[0]+" of 8 guesses without history, "+counts[1]+" of 8 with earlier guesses and "+counts[2]+" of 8 with guesses and draws.";
+render();
+</script></body></html>
