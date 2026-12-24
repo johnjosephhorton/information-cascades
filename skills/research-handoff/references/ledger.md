@@ -8,7 +8,7 @@ Use this format when the analysis already emits stable JSON. In the fictional ex
 version: 1
 claims:
   - id: C001
-    location: report.md#completion
+    location: writeup/report.md#completion
     claim: Seven of ten assigned units finished.
     source: results/counts.json
     expected:

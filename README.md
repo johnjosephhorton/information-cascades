@@ -6,7 +6,7 @@ Can two early predictions outweigh five later private signals? Seven agents pred
 
 ## Continue the research
 
-Start with [AGENTS.md](AGENTS.md), the [machine-derived design](experiment.yaml), [claims ledger](claims.yaml), [experiment history](experiments/README.md) and [next experiments](research/next_experiments.md). The [research-handoff skill](skills/research-handoff/SKILL.md) describes how to apply the approach in another project.
+Start with [AGENTS.md](AGENTS.md), the [machine-derived design](experiment.yaml), [claims ledger](claims.yaml), [experiment history](experiments/README.md) and [next experiments](research/next_experiments.md). The [research-handoff skill](skills/research-handoff/SKILL.md) gives agents reusable conventions for organizing files, writing the report and rebuilding it from saved inputs.
 
 | Command | Purpose |
 |---|---|

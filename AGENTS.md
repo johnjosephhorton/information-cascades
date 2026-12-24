@@ -2,6 +2,13 @@
 
 Start with [the question and hypotheses](research/hypotheses.md), [experiment.yaml](experiment.yaml) and the [open experiments](research/next_experiments.md). The main result concerns order and disclosure on four fixed paths. The subsequent benchmark shows why agreement alone cannot identify reasoning.
 
+## Write up a result
+
+- Edit the main report in [writeup/report.md](writeup/report.md). Keep authored prose outside paired comment markers. Change the generator in `cascades/report.py` to revise a generated block, the SVG or the TeX table. Use `make report` to refresh the Markdown and HTML.
+- The one-page paper has its own source in `writeup/cascades-paper.tex`. Check its prose against the report when results change. Run `make paper` and inspect `build/paper/cascades-paper.pdf` for overflow and legibility.
+- Save tabular and machine-readable outputs in `results/`. Put an extension's design, provenance, findings and results together in `experiments/<id>/`. Use stable names and relative links from the manuscript, such as `../results/decisions.csv`. Keep scratch products under `build/`.
+- Give the unit and denominator for each estimate. Distinguish main decisions from repeats and reversals. Label retrospective analyses and synthetic examples. Run `make reproduce` before delivery and inspect the Git diff for unintended changes to raw data or unrelated outputs.
+
 ## Choose the shortest path
 
 | Goal | Command | Evidence |
@@ -26,7 +33,6 @@ Use GNU Make and uv. Only paper generation requires TeX. `make container` runs t
 2. Keep `data/pilot/`, its checksum manifest and the original plan fixed. For a new treatment, write a separate builder beside `cascades/pilot.py`, reuse the baseline machine where possible and save the serialized diff. Check what the participant actually sees with an independent reconstruction like `cascades/replay.py`. Changing the baseline constants in place invalidates replay.
 3. Exercise the extension offline with synthetic decisions and a case that would fail under the old policy. Preserve turn order, branch isolation, response validation and history matching unless the change is the intervention. Give new outputs concrete Make targets and include new inputs in the Docker context.
 4. Save provenance, results and findings, including nulls or failures. Add independently reviewed expectations to `claims.yaml` and the new IDs to provenance. A failing claim is evidence to investigate. Never refresh expected values automatically. Check the original study still reproduces.
-5. Edit prose in `writeup/report.md` outside the paired comments. The separate one-page paper uses `writeup/cascades-paper.tex`. Generated files and the order of rebuilds are documented in [README.md](README.md).
 
 ## Cost and permissions
 
