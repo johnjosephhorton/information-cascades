@@ -1,0 +1,17 @@
+--- private
++++ choices
+@@ -256,6 +256,14 @@
+       ],
+       "kwargs": {},
+       "op": "get"
++    },
++    "predictions": {
++      "args": [],
++      "kwargs": {
++        "name": "predictions",
++        "namespace": "state"
++      },
++      "op": "ref"
+     }
+   }
+ }

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="236" viewBox="0 0 800 236" role="img" aria-labelledby="title">
+  <title id="title">Agent3's original guess, repeat and reversed draw with earlier predictions fixed</title>
+  <rect width="800" height="236" rx="10" fill="#f6f7f4"/>
+  <path d="M226 102H774M226 162H774" stroke="#d1dbdc"/>
+  <g fill="#193443" font-family="Arial,sans-serif" font-size="18">
+    <g font-size="15" font-weight="bold" fill="#116458">
+      <text x="36" y="31">Prior predictions</text><text x="272" y="31">Agent3</text>
+      <text x="385" y="31">Draw</text><text x="511" y="31">Prediction</text><text x="670" y="31">Next step</text>
+    </g>
+    <text x="36" y="120">Agents 1 and 2</text><text x="36" y="150" font-weight="bold">Red · Red</text>
+    <path d="M174 132H215V72H251M215 132H251M215 132V192H251" stroke="#476774" stroke-width="2" fill="none"/>
+    <path d="M258 72l-10 -5v10zM258 132l-10 -5v10zM258 192l-10 -5v10z" fill="#476774"/>
+    <g transform="translate(0,78)">
+      <text x="272">Original</text>
+      <circle cx="392" cy="-6" r="8" fill="#185d99"/>
+      <text x="408">Blue</text>
+      <circle cx="519" cy="-6" r="8" fill="#ac382f"/>
+      <text x="535">Red</text>
+      <text x="670">To Agent4</text>
+    </g>
+    <g transform="translate(0,138)">
+      <text x="272">Repeat</text>
+      <circle cx="392" cy="-6" r="8" fill="#185d99"/>
+      <text x="408">Blue</text>
+      <circle cx="519" cy="-6" r="8" fill="#ac382f"/>
+      <text x="535">Red</text>
+      <text x="670">Stop</text>
+    </g>
+    <g transform="translate(0,198)">
+      <text x="272">Reversal</text>
+      <circle cx="392" cy="-6" r="8" fill="#ac382f"/>
+      <text x="408">Red</text>
+      <circle cx="519" cy="-6" r="8" fill="#ac382f"/>
+      <text x="535">Red</text>
+      <text x="670">Stop</text>
+    </g>
+  </g>
+</svg>

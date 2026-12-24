@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Information cascades in EDSL</title>
+<style>
+body{margin:auto;padding:2rem 5vw 5rem;max-width:52rem;color:#193443;font:18px/1.56 Georgia,serif}
+header{font:700 13px system-ui;letter-spacing:.13em;text-transform:uppercase;border-top:4px solid;padding-top:1rem;color:#116458}
+h1,h2,h3{line-height:1.15;font-weight:500;letter-spacing:-.025em}h1{font-size:clamp(2.3rem,6vw,3.6rem)}
+h2{margin-top:2rem;border-top:1px solid #bccdcc;padding-top:1.5rem}a{color:#006459;text-underline-offset:.15em}
+table,pre{display:block;overflow:auto;font:15px/1.5 system-ui;border-collapse:collapse}
+td,th{padding:.55rem .65rem;text-align:left;border-bottom:1px solid #ccd8d6}
+td code{white-space:nowrap}th,pre{background:#eef4f3}pre{font-family:monospace;padding:1rem}
+blockquote{border-left:3px solid #116458;padding-left:1rem;margin:1.5em 0;font:16px/1.6 system-ui}img{width:100%}code{font-size:.88em}p{margin:1.1rem 0}h1+p{font:15px/1.7 system-ui}
+</style></head><body><header>EDSL &nbsp; / &nbsp; Experimental methods</header>
+<main>__BODY__</main></body></html>

@@ -1,0 +1,23 @@
+{
+  "BBRRRRR/choices-to-transparent.diff": "51b6ab7f310453312ebe078e46d9be73d3814e7d77d64a176f487d3f507c5e27",
+  "BBRRRRR/choices.json": "f7fe08a7bba419fc49de37617a441044717b66f84d22b27dce42a0a1fd26d3b1",
+  "BBRRRRR/private-to-choices.diff": "570c9209e8b673397a72e4667274089d1868931448fa7cf29ef99103b3a86b2c",
+  "BBRRRRR/private.json": "614188848de3d6678528a768cf4b6a300c9ed31943164eb4d8a923e203319b4e",
+  "BBRRRRR/transparent.json": "9b4119c7202924143b21741f30a906b955e0aa865c384fb622e16f4e99d96ddd",
+  "BRBRRRR/choices-to-transparent.diff": "51b6ab7f310453312ebe078e46d9be73d3814e7d77d64a176f487d3f507c5e27",
+  "BRBRRRR/choices.json": "87b3ed42c9b891596b89e36e608912d1bddfb8e868aee8571078a1a64e7ebad2",
+  "BRBRRRR/private-to-choices.diff": "570c9209e8b673397a72e4667274089d1868931448fa7cf29ef99103b3a86b2c",
+  "BRBRRRR/private.json": "68920c3250b5cd2c4f9e1bf322e0522ddd7ebda1414fa35be22d55fb8cc978f0",
+  "BRBRRRR/transparent.json": "4fd18c148108bf8d7747caa364e8e5370c2a1b4a66ddaa2fc092fa91cc391abe",
+  "RBRBBBB/choices-to-transparent.diff": "51b6ab7f310453312ebe078e46d9be73d3814e7d77d64a176f487d3f507c5e27",
+  "RBRBBBB/choices.json": "78208ff3480b1e88cbe7e73b7bb5d647367ef3aaae5c2c915c64209a9bfc6bf3",
+  "RBRBBBB/private-to-choices.diff": "570c9209e8b673397a72e4667274089d1868931448fa7cf29ef99103b3a86b2c",
+  "RBRBBBB/private.json": "81fcea421f578375105d8ba2e81cfcfadd127e6a2ba7d55d606536b209c5dff2",
+  "RBRBBBB/transparent.json": "604ee0c69f29cc920576313240889cd343dc2bd1d1366d9a1d0b8b69abdb0dd1",
+  "RRBBBBB/choices-to-transparent.diff": "51b6ab7f310453312ebe078e46d9be73d3814e7d77d64a176f487d3f507c5e27",
+  "RRBBBBB/choices.json": "ca0bbd315c8c99e7782482200bb239ab7f9c88181249b4999ec79a9e56d510e6",
+  "RRBBBBB/private-to-choices.diff": "570c9209e8b673397a72e4667274089d1868931448fa7cf29ef99103b3a86b2c",
+  "RRBBBBB/private.json": "f9e9868f8732389e81d075fbecb257df6836e5bca5e675a4619c0351660270fe",
+  "RRBBBBB/transparent.json": "9f65da3bad66702db7e350a418312b54675c98fa55b349e6e71bd53638e8d64e",
+  "plan.json": "5e5180cdcb57ff7d834a8d787cae40b146a7cd935d8bb731021eed97f94b96f2"
+}

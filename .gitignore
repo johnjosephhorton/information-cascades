@@ -1,0 +1,11 @@
+.venv/
+.cache/
+.uv-cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+build/
+runs/
+writeup/report.html

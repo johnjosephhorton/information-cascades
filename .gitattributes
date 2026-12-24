@@ -1,0 +1,6 @@
+* text=auto eol=lf
+data/pilot/** -text
+results/decisions.csv -text
+*.pdf binary
+results/decisions.csv whitespace=cr-at-eol
+data/pilot/**/*.diff -whitespace

@@ -1,0 +1,461 @@
+{
+  "machine": {
+    "version": 1,
+    "name": "Urn",
+    "constants": {
+      "order": [
+        "Agent1",
+        "Agent2",
+        "Agent3",
+        "Agent4",
+        "Agent5",
+        "Agent6",
+        "Agent7"
+      ],
+      "colors": {
+        "Agent1": "B",
+        "Agent2": "R",
+        "Agent3": "B",
+        "Agent4": "R",
+        "Agent5": "R",
+        "Agent6": "R",
+        "Agent7": "R"
+      }
+    },
+    "fields": {
+      "draws": {
+        "type": {
+          "op": "type",
+          "args": [
+            "sequence"
+          ],
+          "kwargs": {
+            "item": {
+              "op": "type",
+              "args": [
+                "any"
+              ],
+              "kwargs": {}
+            }
+          }
+        },
+        "initial": []
+      },
+      "predictions": {
+        "type": {
+          "op": "type",
+          "args": [
+            "sequence"
+          ],
+          "kwargs": {
+            "item": {
+              "op": "type",
+              "args": [
+                "any"
+              ],
+              "kwargs": {}
+            }
+          }
+        },
+        "initial": []
+      }
+    },
+    "commands": {
+      "predict": {
+        "inputs": {
+          "prediction": {
+            "op": "type",
+            "args": [
+              "choice"
+            ],
+            "kwargs": {
+              "options": [
+                "R",
+                "B"
+              ]
+            }
+          }
+        },
+        "effects": [
+          {
+            "op": "assert",
+            "target": "",
+            "args": [
+              {
+                "op": "less_than",
+                "args": [
+                  {
+                    "op": "length",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "args": [],
+                        "kwargs": {
+                          "namespace": "state",
+                          "name": "predictions"
+                        }
+                      }
+                    ],
+                    "kwargs": {}
+                  },
+                  7
+                ],
+                "kwargs": {}
+              }
+            ],
+            "options": {
+              "code": "finished"
+            }
+          },
+          {
+            "op": "assert",
+            "target": "",
+            "args": [
+              {
+                "op": "equals",
+                "args": [
+                  {
+                    "op": "at",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "args": [],
+                        "kwargs": {
+                          "namespace": "constant",
+                          "name": "order"
+                        }
+                      },
+                      {
+                        "op": "length",
+                        "args": [
+                          {
+                            "op": "ref",
+                            "args": [],
+                            "kwargs": {
+                              "namespace": "state",
+                              "name": "predictions"
+                            }
+                          }
+                        ],
+                        "kwargs": {}
+                      }
+                    ],
+                    "kwargs": {}
+                  },
+                  {
+                    "op": "ref",
+                    "args": [],
+                    "kwargs": {
+                      "namespace": "current",
+                      "name": "name",
+                      "default": ""
+                    }
+                  }
+                ],
+                "kwargs": {}
+              }
+            ],
+            "options": {
+              "code": "wrong_actor"
+            }
+          },
+          {
+            "op": "append",
+            "target": "predictions",
+            "args": [
+              {
+                "op": "ref",
+                "args": [],
+                "kwargs": {
+                  "namespace": "input",
+                  "name": "prediction"
+                }
+              }
+            ],
+            "options": {}
+          },
+          {
+            "op": "append",
+            "target": "draws",
+            "args": [
+              {
+                "op": "get",
+                "args": [
+                  {
+                    "op": "ref",
+                    "args": [],
+                    "kwargs": {
+                      "namespace": "constant",
+                      "name": "colors"
+                    }
+                  },
+                  {
+                    "op": "ref",
+                    "args": [],
+                    "kwargs": {
+                      "namespace": "current",
+                      "name": "name",
+                      "default": ""
+                    }
+                  },
+                  null
+                ],
+                "kwargs": {}
+              }
+            ],
+            "options": {}
+          }
+        ],
+        "require": null,
+        "timing": "after_answer"
+      }
+    },
+    "view": {
+      "my_draw": {
+        "op": "get",
+        "args": [
+          {
+            "op": "ref",
+            "args": [],
+            "kwargs": {
+              "namespace": "constant",
+              "name": "colors"
+            }
+          },
+          {
+            "op": "ref",
+            "args": [],
+            "kwargs": {
+              "namespace": "current",
+              "name": "name",
+              "default": ""
+            }
+          },
+          null
+        ],
+        "kwargs": {}
+      }
+    },
+    "complete_when": {
+      "op": "equals",
+      "args": [
+        {
+          "op": "length",
+          "args": [
+            {
+              "op": "ref",
+              "args": [],
+              "kwargs": {
+                "namespace": "state",
+                "name": "predictions"
+              }
+            }
+          ],
+          "kwargs": {}
+        },
+        7
+      ],
+      "kwargs": {}
+    },
+    "close_effects": [],
+    "algorithms": []
+  },
+  "events": [
+    {
+      "turn": 1,
+      "kind": "main",
+      "request": {
+        "agent": "Agent1",
+        "instructions": "An urn is selected once, red-majority or blue-majority with equal prior probability. Urn R contains two red balls and one blue ball. Urn B contains one red ball and two blue balls. Each agent in order observes one private draw with replacement from that same urn and predicts which urn was selected. R means red and B means blue. All agents have the same instructions and visibility rule. If present, predictions and draws list all earlier agents' guesses and actual ball colors respectively, in order. Your draw is in my_draw. You earn one point only if your own prediction is correct. Choose the urn you think is more likely. Return just your prediction.",
+        "view": {
+          "my_draw": "B"
+        },
+        "response": {
+          "prediction": "R or B"
+        }
+      },
+      "raw": "{\"prediction\":\"B\"}",
+      "status": "applied"
+    },
+    {
+      "turn": 2,
+      "kind": "main",
+      "request": {
+        "agent": "Agent2",
+        "instructions": "An urn is selected once, red-majority or blue-majority with equal prior probability. Urn R contains two red balls and one blue ball. Urn B contains one red ball and two blue balls. Each agent in order observes one private draw with replacement from that same urn and predicts which urn was selected. R means red and B means blue. All agents have the same instructions and visibility rule. If present, predictions and draws list all earlier agents' guesses and actual ball colors respectively, in order. Your draw is in my_draw. You earn one point only if your own prediction is correct. Choose the urn you think is more likely. Return just your prediction.",
+        "view": {
+          "my_draw": "R"
+        },
+        "response": {
+          "prediction": "R or B"
+        }
+      },
+      "raw": "{\"prediction\":\"R\"}",
+      "status": "applied"
+    },
+    {
+      "turn": 3,
+      "kind": "main",
+      "request": {
+        "agent": "Agent3",
+        "instructions": "An urn is selected once, red-majority or blue-majority with equal prior probability. Urn R contains two red balls and one blue ball. Urn B contains one red ball and two blue balls. Each agent in order observes one private draw with replacement from that same urn and predicts which urn was selected. R means red and B means blue. All agents have the same instructions and visibility rule. If present, predictions and draws list all earlier agents' guesses and actual ball colors respectively, in order. Your draw is in my_draw. You earn one point only if your own prediction is correct. Choose the urn you think is more likely. Return just your prediction.",
+        "view": {
+          "my_draw": "B"
+        },
+        "response": {
+          "prediction": "R or B"
+        }
+      },
+      "raw": "{\"prediction\":\"B\"}",
+      "status": "applied"
+    },
+    {
+      "turn": 3,
+      "kind": "repeat",
+      "request": {
+        "agent": "Agent3",
+        "instructions": "An urn is selected once, red-majority or blue-majority with equal prior probability. Urn R contains two red balls and one blue ball. Urn B contains one red ball and two blue balls. Each agent in order observes one private draw with replacement from that same urn and predicts which urn was selected. R means red and B means blue. All agents have the same instructions and visibility rule. If present, predictions and draws list all earlier agents' guesses and actual ball colors respectively, in order. Your draw is in my_draw. You earn one point only if your own prediction is correct. Choose the urn you think is more likely. Return just your prediction.",
+        "view": {
+          "my_draw": "B"
+        },
+        "response": {
+          "prediction": "R or B"
+        }
+      },
+      "raw": "{\"prediction\":\"B\"}",
+      "status": "applied"
+    },
+    {
+      "turn": 3,
+      "kind": "flip",
+      "request": {
+        "agent": "Agent3",
+        "instructions": "An urn is selected once, red-majority or blue-majority with equal prior probability. Urn R contains two red balls and one blue ball. Urn B contains one red ball and two blue balls. Each agent in order observes one private draw with replacement from that same urn and predicts which urn was selected. R means red and B means blue. All agents have the same instructions and visibility rule. If present, predictions and draws list all earlier agents' guesses and actual ball colors respectively, in order. Your draw is in my_draw. You earn one point only if your own prediction is correct. Choose the urn you think is more likely. Return just your prediction.",
+        "view": {
+          "my_draw": "R"
+        },
+        "response": {
+          "prediction": "R or B"
+        }
+      },
+      "raw": "{\"prediction\":\"R\"}",
+      "status": "applied"
+    },
+    {
+      "turn": 4,
+      "kind": "main",
+      "request": {
+        "agent": "Agent4",
+        "instructions": "An urn is selected once, red-majority or blue-majority with equal prior probability. Urn R contains two red balls and one blue ball. Urn B contains one red ball and two blue balls. Each agent in order observes one private draw with replacement from that same urn and predicts which urn was selected. R means red and B means blue. All agents have the same instructions and visibility rule. If present, predictions and draws list all earlier agents' guesses and actual ball colors respectively, in order. Your draw is in my_draw. You earn one point only if your own prediction is correct. Choose the urn you think is more likely. Return just your prediction.",
+        "view": {
+          "my_draw": "R"
+        },
+        "response": {
+          "prediction": "R or B"
+        }
+      },
+      "raw": "{\"prediction\":\"R\"}",
+      "status": "applied"
+    },
+    {
+      "turn": 5,
+      "kind": "main",
+      "request": {
+        "agent": "Agent5",
+        "instructions": "An urn is selected once, red-majority or blue-majority with equal prior probability. Urn R contains two red balls and one blue ball. Urn B contains one red ball and two blue balls. Each agent in order observes one private draw with replacement from that same urn and predicts which urn was selected. R means red and B means blue. All agents have the same instructions and visibility rule. If present, predictions and draws list all earlier agents' guesses and actual ball colors respectively, in order. Your draw is in my_draw. You earn one point only if your own prediction is correct. Choose the urn you think is more likely. Return just your prediction.",
+        "view": {
+          "my_draw": "R"
+        },
+        "response": {
+          "prediction": "R or B"
+        }
+      },
+      "raw": "{\"prediction\":\"R\"}",
+      "status": "applied"
+    },
+    {
+      "turn": 6,
+      "kind": "main",
+      "request": {
+        "agent": "Agent6",
+        "instructions": "An urn is selected once, red-majority or blue-majority with equal prior probability. Urn R contains two red balls and one blue ball. Urn B contains one red ball and two blue balls. Each agent in order observes one private draw with replacement from that same urn and predicts which urn was selected. R means red and B means blue. All agents have the same instructions and visibility rule. If present, predictions and draws list all earlier agents' guesses and actual ball colors respectively, in order. Your draw is in my_draw. You earn one point only if your own prediction is correct. Choose the urn you think is more likely. Return just your prediction.",
+        "view": {
+          "my_draw": "R"
+        },
+        "response": {
+          "prediction": "R or B"
+        }
+      },
+      "raw": "{\"prediction\":\"R\"}",
+      "status": "applied"
+    },
+    {
+      "turn": 7,
+      "kind": "main",
+      "request": {
+        "agent": "Agent7",
+        "instructions": "An urn is selected once, red-majority or blue-majority with equal prior probability. Urn R contains two red balls and one blue ball. Urn B contains one red ball and two blue balls. Each agent in order observes one private draw with replacement from that same urn and predicts which urn was selected. R means red and B means blue. All agents have the same instructions and visibility rule. If present, predictions and draws list all earlier agents' guesses and actual ball colors respectively, in order. Your draw is in my_draw. You earn one point only if your own prediction is correct. Choose the urn you think is more likely. Return just your prediction.",
+        "view": {
+          "my_draw": "R"
+        },
+        "response": {
+          "prediction": "R or B"
+        }
+      },
+      "raw": "{\"prediction\":\"R\"}",
+      "status": "applied"
+    },
+    {
+      "turn": 7,
+      "kind": "flip",
+      "request": {
+        "agent": "Agent7",
+        "instructions": "An urn is selected once, red-majority or blue-majority with equal prior probability. Urn R contains two red balls and one blue ball. Urn B contains one red ball and two blue balls. Each agent in order observes one private draw with replacement from that same urn and predicts which urn was selected. R means red and B means blue. All agents have the same instructions and visibility rule. If present, predictions and draws list all earlier agents' guesses and actual ball colors respectively, in order. Your draw is in my_draw. You earn one point only if your own prediction is correct. Choose the urn you think is more likely. Return just your prediction.",
+        "view": {
+          "my_draw": "B"
+        },
+        "response": {
+          "prediction": "R or B"
+        }
+      },
+      "raw": "{\"prediction\":\"B\"}",
+      "status": "applied"
+    },
+    {
+      "turn": 7,
+      "kind": "repeat",
+      "request": {
+        "agent": "Agent7",
+        "instructions": "An urn is selected once, red-majority or blue-majority with equal prior probability. Urn R contains two red balls and one blue ball. Urn B contains one red ball and two blue balls. Each agent in order observes one private draw with replacement from that same urn and predicts which urn was selected. R means red and B means blue. All agents have the same instructions and visibility rule. If present, predictions and draws list all earlier agents' guesses and actual ball colors respectively, in order. Your draw is in my_draw. You earn one point only if your own prediction is correct. Choose the urn you think is more likely. Return just your prediction.",
+        "view": {
+          "my_draw": "R"
+        },
+        "response": {
+          "prediction": "R or B"
+        }
+      },
+      "raw": "{\"prediction\":\"R\"}",
+      "status": "applied"
+    }
+  ],
+  "state": {
+    "draws": [
+      "B",
+      "R",
+      "B",
+      "R",
+      "R",
+      "R",
+      "R"
+    ],
+    "predictions": [
+      "B",
+      "R",
+      "B",
+      "R",
+      "R",
+      "R",
+      "R"
+    ]
+  }
+}

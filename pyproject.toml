@@ -1,0 +1,20 @@
+[project]
+name = "information-cascades"
+version = "0.1.0"
+description = "Reproduce a sequential disclosure experiment with EDSL shared state"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "edsl",
+    "markdown-it-py>=3,<5",
+    "pytest>=8,<10",
+    "pypdf>=5,<7",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+edsl = { url = "https://github.com/expectedparrot/edsl/archive/cb04f6c6eac38cf62ac64a98809aefcb548e7435.tar.gz" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

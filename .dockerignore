@@ -1,0 +1,15 @@
+*
+!Makefile
+!README.md
+!LICENSE
+!.python-version
+!uv.lock
+!pyproject.toml
+!cascades/
+!tests/
+!data/
+!results/
+!writeup/
+**/__pycache__/
+**/.pytest_cache/
+writeup/*.html

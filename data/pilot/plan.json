@@ -1,0 +1,21 @@
+{
+  "model": "gpt-6.3-astra",
+  "paths": [
+    "RRBBBBB",
+    "BBRRRRR",
+    "RBRBBBB",
+    "BRBRRRR"
+  ],
+  "rules": [
+    "private",
+    "choices",
+    "transparent"
+  ],
+  "probes": [
+    3,
+    7
+  ],
+  "instructions": "An urn is selected once, red-majority or blue-majority with equal prior probability. Urn R contains two red balls and one blue ball. Urn B contains one red ball and two blue balls. Each agent in order observes one private draw with replacement from that same urn and predicts which urn was selected. R means red and B means blue. All agents have the same instructions and visibility rule. If present, predictions and draws list all earlier agents' guesses and actual ball colors respectively, in order. Your draw is in my_draw. You earn one point only if your own prediction is correct. Choose the urn you think is more likely. Return just your prediction.",
+  "driver": "codex",
+  "order_seed": 42
+}

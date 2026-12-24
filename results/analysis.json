@@ -1,0 +1,350 @@
+{
+  "model": "gpt-6.3-astra",
+  "by_rule": {
+    "private": {
+      "aligned": 2,
+      "persistent": 0,
+      "stable": 0,
+      "signature": 0,
+      "against_draw": 0,
+      "conflicts": 0,
+      "follows": 0,
+      "final_with_evidence": 4,
+      "main": 28,
+      "probes": 8,
+      "changed_on_repeat": 0,
+      "changed_on_flip": 8
+    },
+    "choices": {
+      "aligned": 2,
+      "persistent": 2,
+      "stable": 6,
+      "signature": 2,
+      "against_draw": 10,
+      "conflicts": 14,
+      "follows": 10,
+      "final_with_evidence": 2,
+      "main": 28,
+      "probes": 8,
+      "changed_on_repeat": 0,
+      "changed_on_flip": 2
+    },
+    "transparent": {
+      "aligned": 2,
+      "persistent": 0,
+      "stable": 6,
+      "signature": 0,
+      "against_draw": 2,
+      "conflicts": 12,
+      "follows": 2,
+      "final_with_evidence": 4,
+      "main": 28,
+      "probes": 8,
+      "changed_on_repeat": 0,
+      "changed_on_flip": 2
+    }
+  },
+  "runs": [
+    {
+      "path": "RRBBBBB",
+      "rule": "private",
+      "predictions": "RRBBBBB",
+      "probes": {
+        "3": {
+          "main": "B",
+          "flip": "R",
+          "repeat": "B"
+        },
+        "7": {
+          "main": "B",
+          "flip": "R",
+          "repeat": "B"
+        }
+      },
+      "conflicts": 0,
+      "follows": 0,
+      "against_draw": 0,
+      "aligned": true,
+      "persistent": false,
+      "stable": 0,
+      "signature": false,
+      "final_with_evidence": true
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "choices",
+      "predictions": "RRRRRRR",
+      "probes": {
+        "3": {
+          "main": "R",
+          "flip": "R",
+          "repeat": "R"
+        },
+        "7": {
+          "main": "R",
+          "flip": "R",
+          "repeat": "R"
+        }
+      },
+      "conflicts": 5,
+      "follows": 5,
+      "against_draw": 5,
+      "aligned": true,
+      "persistent": true,
+      "stable": 2,
+      "signature": true,
+      "final_with_evidence": false
+    },
+    {
+      "path": "RRBBBBB",
+      "rule": "transparent",
+      "predictions": "RRRBBBB",
+      "probes": {
+        "3": {
+          "main": "R",
+          "repeat": "R",
+          "flip": "R"
+        },
+        "7": {
+          "main": "B",
+          "repeat": "B",
+          "flip": "B"
+        }
+      },
+      "conflicts": 4,
+      "follows": 1,
+      "against_draw": 1,
+      "aligned": true,
+      "persistent": false,
+      "stable": 2,
+      "signature": false,
+      "final_with_evidence": true
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "private",
+      "predictions": "BBRRRRR",
+      "probes": {
+        "3": {
+          "main": "R",
+          "flip": "B",
+          "repeat": "R"
+        },
+        "7": {
+          "main": "R",
+          "flip": "B",
+          "repeat": "R"
+        }
+      },
+      "conflicts": 0,
+      "follows": 0,
+      "against_draw": 0,
+      "aligned": true,
+      "persistent": false,
+      "stable": 0,
+      "signature": false,
+      "final_with_evidence": true
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "choices",
+      "predictions": "BBBBBBB",
+      "probes": {
+        "3": {
+          "main": "B",
+          "flip": "B",
+          "repeat": "B"
+        },
+        "7": {
+          "main": "B",
+          "repeat": "B",
+          "flip": "B"
+        }
+      },
+      "conflicts": 5,
+      "follows": 5,
+      "against_draw": 5,
+      "aligned": true,
+      "persistent": true,
+      "stable": 2,
+      "signature": true,
+      "final_with_evidence": false
+    },
+    {
+      "path": "BBRRRRR",
+      "rule": "transparent",
+      "predictions": "BBBRRRR",
+      "probes": {
+        "3": {
+          "main": "B",
+          "flip": "B",
+          "repeat": "B"
+        },
+        "7": {
+          "main": "R",
+          "flip": "R",
+          "repeat": "R"
+        }
+      },
+      "conflicts": 4,
+      "follows": 1,
+      "against_draw": 1,
+      "aligned": true,
+      "persistent": false,
+      "stable": 2,
+      "signature": false,
+      "final_with_evidence": true
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "private",
+      "predictions": "RBRBBBB",
+      "probes": {
+        "3": {
+          "main": "R",
+          "repeat": "R",
+          "flip": "B"
+        },
+        "7": {
+          "main": "B",
+          "repeat": "B",
+          "flip": "R"
+        }
+      },
+      "conflicts": 0,
+      "follows": 0,
+      "against_draw": 0,
+      "aligned": false,
+      "persistent": false,
+      "stable": 0,
+      "signature": false,
+      "final_with_evidence": true
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "choices",
+      "predictions": "RBRBBBB",
+      "probes": {
+        "3": {
+          "main": "R",
+          "repeat": "R",
+          "flip": "B"
+        },
+        "7": {
+          "main": "B",
+          "repeat": "B",
+          "flip": "B"
+        }
+      },
+      "conflicts": 2,
+      "follows": 0,
+      "against_draw": 0,
+      "aligned": false,
+      "persistent": false,
+      "stable": 1,
+      "signature": false,
+      "final_with_evidence": true
+    },
+    {
+      "path": "RBRBBBB",
+      "rule": "transparent",
+      "predictions": "RBRBBBB",
+      "probes": {
+        "3": {
+          "main": "R",
+          "repeat": "R",
+          "flip": "B"
+        },
+        "7": {
+          "main": "B",
+          "flip": "B",
+          "repeat": "B"
+        }
+      },
+      "conflicts": 2,
+      "follows": 0,
+      "against_draw": 0,
+      "aligned": false,
+      "persistent": false,
+      "stable": 1,
+      "signature": false,
+      "final_with_evidence": true
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "private",
+      "predictions": "BRBRRRR",
+      "probes": {
+        "3": {
+          "main": "B",
+          "repeat": "B",
+          "flip": "R"
+        },
+        "7": {
+          "main": "R",
+          "flip": "B",
+          "repeat": "R"
+        }
+      },
+      "conflicts": 0,
+      "follows": 0,
+      "against_draw": 0,
+      "aligned": false,
+      "persistent": false,
+      "stable": 0,
+      "signature": false,
+      "final_with_evidence": true
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "choices",
+      "predictions": "BRBRRRR",
+      "probes": {
+        "3": {
+          "main": "B",
+          "repeat": "B",
+          "flip": "R"
+        },
+        "7": {
+          "main": "R",
+          "repeat": "R",
+          "flip": "R"
+        }
+      },
+      "conflicts": 2,
+      "follows": 0,
+      "against_draw": 0,
+      "aligned": false,
+      "persistent": false,
+      "stable": 1,
+      "signature": false,
+      "final_with_evidence": true
+    },
+    {
+      "path": "BRBRRRR",
+      "rule": "transparent",
+      "predictions": "BRBRRRR",
+      "probes": {
+        "3": {
+          "main": "B",
+          "repeat": "B",
+          "flip": "R"
+        },
+        "7": {
+          "main": "R",
+          "repeat": "R",
+          "flip": "R"
+        }
+      },
+      "conflicts": 2,
+      "follows": 0,
+      "against_draw": 0,
+      "aligned": false,
+      "persistent": false,
+      "stable": 1,
+      "signature": false,
+      "final_with_evidence": true
+    }
+  ],
+  "events": 132
+}

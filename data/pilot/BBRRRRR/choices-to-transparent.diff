@@ -1,0 +1,17 @@
+--- choices
++++ transparent
+@@ -233,6 +233,14 @@
+   "name": "Urn",
+   "version": 1,
+   "view": {
++    "draws": {
++      "args": [],
++      "kwargs": {
++        "name": "draws",
++        "namespace": "state"
++      },
++      "op": "ref"
++    },
+     "my_draw": {
+       "args": [
+         {
